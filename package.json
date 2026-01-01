@@ -1,0 +1,31 @@
+{
+  "name": "bus-board",
+  "version": "2.3.0",
+  "private": true,
+  "description": "街道公交电子站牌：到站屏、线路时刻和夜班线",
+  "type": "module",
+  "source": [
+    "src/index.html",
+    "src/line.html",
+    "src/night.html"
+  ],
+  "browserslist": [
+    "defaults",
+    "Chrome 49"
+  ],
+  "scripts": {
+    "dev": "parcel",
+    "build": "parcel build",
+    "parity": "node scripts/parity.mjs",
+    "screen-check": "node scripts/screen-check.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "dayjs": "^1.11.13"
+  },
+  "devDependencies": {
+    "acorn": "^8.14.0",
+    "parcel": "^2.16.4",
+    "source-map": "^0.7.4"
+  }
+}

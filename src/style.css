@@ -1,0 +1,12 @@
+/* 站牌屏配色按交通局导视规范：深蓝底、白字，到站时间用黄色。 */
+body { margin: 0; font-family: "Noto Sans SC", sans-serif; background: #0b2a4a; color: #fff; }
+.bar { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; background: #06203a; }
+.bar h1 { margin: 0; font-size: 28px; }
+.board { display: grid; gap: 6px; padding: 12px 16px; }
+.row { display: flex; justify-content: space-between; font-size: 24px; }
+.row .eta { color: #ffd400; }
+.row.soon .eta { color: #ff6b3d; }
+.notice { margin: 0 16px; padding: 8px 12px; background: #ffd400; color: #0b2a4a; font-size: 20px; }
+.stops { columns: 2; font-size: 20px; }
+.stops .here { color: #ffd400; }
+.next, .night td { font-size: 20px; }
