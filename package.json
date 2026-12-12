@@ -15,7 +15,7 @@
   ],
   "scripts": {
     "dev": "parcel",
-    "build": "parcel build",
+    "build": "parcel build && node scripts/release.mjs",
     "parity": "node scripts/parity.mjs",
     "screen-check": "node scripts/screen-check.mjs",
     "test": "node --test"

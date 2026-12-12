@@ -26,7 +26,14 @@
 
 ## 发布
 
-`npm run build` 之后，把 `dist/` 整个目录同步到站点根目录，站牌屏和手机都从这里取页面。
+`npm run build` 先跑 parcel 构建（保留 source map 供对齐检查），再由 `scripts/release.mjs` 做发布处理：
+
+1. 按每个 `.map` 里实际有代码映射的 `src/` 文件和产物内容哈希，写发布清单到 dist 同级的 `.release/<dist>.json`（不进发布目录，已在 `.gitignore`）；
+2. 修掉 parcel 打包器直接拼进 `nomodule` 产物、没经过语法降级的 `?.` / `??=`（prelude 代码，见 `scripts/release.mjs` 里的 `rewriteLegacyPrelude`）；
+3. 摘掉所有产物里的 `sourceMappingURL` 注释，把 `.map` 整个删掉——`dist/` 里不留 `.map`、`sourceMappingURL` 引用，也不留 `sourcesContent` 里的源码原文。
+
+之后把 `dist/` 整个目录同步到站点根目录，站牌屏和手机都从这里取页面。
+`npm run dev` 不受影响，开发服务器照样给每个产物带 source map。
 
 ## 站牌屏检查
 
@@ -36,4 +43,6 @@ Chrome 49 只认 ES2015 语法。`npm run screen-check` 对每个页面列出站
 ## 两套脚本对齐检查
 
 站牌屏和手机看到的功能要一样：同一个页面，两套脚本（各自的首屏脚本和按需加载的脚本）带进来的 `src` 源文件必须是同一批。
-`npm run parity` 按 source map 里实际有代码映射过去的 `src/` 文件逐页比较，两套不一致或有脚本找不到映射时退出码为 1。
+发布目录里已经没有 source map，`npm run parity` 改读发布清单：每个产物带进来哪些 `src/` 文件按清单逐页比较，两套不一致就退出码 1。
+清单同时做发布防篡改：页面引用的脚本在清单里找不到（没跑过发布处理、或混进了清单之外的文件）、文件内容和清单里的哈希对不上
+（被人手工改过），都以非零状态退出并列出这个脚本；`parity` 加 `--json` 输出 JSON。
